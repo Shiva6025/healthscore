@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: brahmo-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER:     brahmo
+      POSTGRES_PASSWORD: brahmo_secret
+      POSTGRES_DB:       brahmo_governance
+    ports:
+      - "5432:5432"
+    volumes:
+      - brahmo_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U brahmo -d brahmo_governance"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  brahmo_pgdata:

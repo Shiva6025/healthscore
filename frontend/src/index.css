@@ -1,0 +1,326 @@
+/* ── Google Fonts — must be first @import before any stylesheet expansions ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@import "tailwindcss";
+
+/* ── Design Tokens ─────────────────────────────────────────────── */
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Brand palette — deep medical teal + amber */
+  --color-brand-50: hsl(185 80% 95%);
+  --color-brand-100: hsl(185 75% 88%);
+  --color-brand-200: hsl(185 70% 75%);
+  --color-brand-300: hsl(185 65% 60%);
+  --color-brand-400: hsl(185 60% 45%);
+  --color-brand-500: hsl(185 65% 35%);
+  --color-brand-600: hsl(185 70% 28%);
+  --color-brand-700: hsl(185 72% 20%);
+  --color-brand-800: hsl(185 75% 14%);
+  --color-brand-900: hsl(185 80% 9%);
+
+  /* Surface palette */
+  --color-surface-0: hsl(220 20% 6%);
+  --color-surface-1: hsl(220 18% 9%);
+  --color-surface-2: hsl(220 16% 12%);
+  --color-surface-3: hsl(220 14% 16%);
+  --color-surface-4: hsl(220 12% 20%);
+
+  /* Status colours */
+  --color-status-active: hsl(145 65% 45%);
+  --color-status-review: hsl(38 90% 55%);
+  --color-status-legal: hsl(260 65% 60%);
+  --color-status-expired: hsl(0 0% 45%);
+  --color-status-superseded: hsl(215 40% 40%);
+
+  /* Severity */
+  --color-urgent: hsl(0 80% 58%);
+  --color-warning: hsl(38 90% 55%);
+  --color-info: hsl(210 75% 55%);
+
+  /* Dimension colours */
+  --color-coverage: hsl(185 65% 50%);
+  --color-freshness: hsl(145 65% 48%);
+  --color-balance: hsl(260 65% 65%);
+  --color-consistency: hsl(38 90% 55%);
+}
+
+/* ── Base ──────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  background: var(--color-surface-0);
+  color: hsl(220 15% 85%);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(220 14% 24%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(220 14% 32%);
+}
+
+/* ── Glass card ────────────────────────────────────────────────── */
+.glass {
+  background: linear-gradient(135deg,
+      hsl(220 18% 12% / 0.85) 0%,
+      hsl(220 16% 10% / 0.70) 100%);
+  backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid hsl(220 20% 22% / 0.6);
+  border-radius: 16px;
+}
+
+.glass-bright {
+  background: linear-gradient(135deg,
+      hsl(220 18% 15% / 0.9) 0%,
+      hsl(220 16% 12% / 0.75) 100%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid hsl(220 20% 28% / 0.7);
+  border-radius: 16px;
+}
+
+/* ── Status badges ─────────────────────────────────────────────── */
+.badge-active {
+  background: hsl(145 65% 45% / 0.15);
+  color: hsl(145 65% 60%);
+  border: 1px solid hsl(145 65% 45% / 0.4);
+}
+
+.badge-review {
+  background: hsl(38 90% 55% / 0.15);
+  color: hsl(38 90% 65%);
+  border: 1px solid hsl(38 90% 55% / 0.4);
+}
+
+.badge-legal {
+  background: hsl(260 65% 60% / 0.15);
+  color: hsl(260 65% 75%);
+  border: 1px solid hsl(260 65% 60% / 0.4);
+}
+
+.badge-expired {
+  background: hsl(0 0% 30% / 0.3);
+  color: hsl(0 0% 55%);
+  border: 1px solid hsl(0 0% 35% / 0.4);
+}
+
+.badge-superseded {
+  background: hsl(215 40% 28% / 0.3);
+  color: hsl(215 40% 55%);
+  border: 1px solid hsl(215 40% 35% / 0.4);
+}
+
+/* ── Animations ────────────────────────────────────────────────── */
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 hsl(38 90% 55% / 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px hsl(38 90% 55% / 0);
+  }
+}
+
+@keyframes cascade-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.08);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-cascade {
+  animation: cascade-ripple 0.6s ease-in-out;
+}
+
+.animate-slide-in {
+  animation: slide-in-right 0.35s ease-out both;
+}
+
+.animate-fade-up {
+  animation: fade-in-up 0.4s ease-out both;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ── Button base ───────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, hsl(185 65% 35%), hsl(185 65% 28%));
+  color: white;
+  box-shadow: 0 2px 12px hsl(185 65% 35% / 0.35);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, hsl(185 65% 40%), hsl(185 65% 33%));
+  box-shadow: 0 4px 18px hsl(185 65% 35% / 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, hsl(0 70% 48%), hsl(0 70% 40%));
+  color: white;
+  box-shadow: 0 2px 12px hsl(0 70% 48% / 0.3);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: linear-gradient(135deg, hsl(0 70% 54%), hsl(0 70% 46%));
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: hsl(220 14% 20% / 0.6);
+  color: hsl(220 15% 70%);
+  border: 1px solid hsl(220 14% 28% / 0.6);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: hsl(220 14% 26% / 0.8);
+  color: hsl(220 15% 88%);
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 11px;
+  border-radius: 8px;
+}
+
+/* ── Progress bar ──────────────────────────────────────────────── */
+.progress-bar {
+  height: 8px;
+  max-width: 100%;
+  background: hsl(220 14% 18%);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Tooltip ───────────────────────────────────────────────────── */
+.tooltip-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-wrap:hover .tooltip {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-4px);
+}
+
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(0px);
+  background: hsl(220 16% 14%);
+  border: 1px solid hsl(220 14% 24%);
+  color: hsl(220 15% 80%);
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.18s ease;
+  z-index: 100;
+}

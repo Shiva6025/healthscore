@@ -1,0 +1,24 @@
+# Dependencies — excluded from linting, scanning, and version control
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Prisma auto-generated client (regenerated via `prisma generate`)
+backend/node_modules/.prisma/
+
+# Environment files — contain secrets
+.env
+backend/.env
+frontend/.env
+
+# Build output
+frontend/dist/
+backend/dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS artifacts
+.DS_Store
+Thumbs.db

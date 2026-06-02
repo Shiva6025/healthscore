@@ -1,0 +1,7 @@
+/* App.css — minimal overrides; primary styles in index.css */
+* { box-sizing: border-box; }
+
+#root {
+  height: 100vh;
+  overflow: hidden;
+}

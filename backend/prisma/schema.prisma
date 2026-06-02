@@ -1,0 +1,187 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────────
+// ENUMS
+// ─────────────────────────────────────────────
+
+enum NodeType {
+  CONSTRAINT
+  DECISION
+  ANTI_PATTERN
+  FACT
+}
+
+enum NodeStatus {
+  ACTIVE
+  REVIEW_REQUIRED
+  SUPERSEDED
+  EXPIRED
+  LEGAL_HOLD
+}
+
+enum EdgeType {
+  SUPPORTS
+  CONTRADICTS
+  SUPERSEDES
+  DERIVED_FROM
+  REQUIRES
+}
+
+enum UserRole {
+  ADMIN
+  HOD
+  EDITOR
+  VIEWER
+}
+
+enum AuditAction {
+  CREATE
+  SUPERSEDE
+  STATUS_CHANGE
+  CASCADE_TRIGGER
+  CASCADE_SKIP
+  LEGAL_HOLD
+  LEGAL_RELEASE
+  REVIEW_CONFIRMED
+}
+
+enum AlertType {
+  CASCADE
+  HEALTH_DROP
+  STALE_NODE
+  REVIEW_COMPLETED
+}
+
+enum Severity {
+  URGENT
+  WARNING
+  INFO
+}
+
+// ─────────────────────────────────────────────
+// MODELS
+// ─────────────────────────────────────────────
+
+model Organization {
+  id     String @id
+  name   String
+  config Json   @default("{}")
+
+  hierarchyLevels  HierarchyLevel[]
+  users            User[]
+  knowledgeNodes   KnowledgeNode[]
+  auditLogs        AuditLog[]
+  healthScores     HealthScoreCache[]
+}
+
+model HierarchyLevel {
+  id          String  @id
+  orgId       String
+  levelNumber Int
+  levelName   String
+  department  String?
+
+  org   Organization    @relation(fields: [orgId], references: [id])
+  nodes KnowledgeNode[]
+}
+
+model KnowledgeNode {
+  id               String     @id
+  orgId            String
+  hierarchyLevelId String?
+  type             NodeType
+  title            String
+  content          String
+  importance       Float
+  status           NodeStatus @default(ACTIVE)
+  supersededById   String?
+  department       String?
+  validUntil       DateTime?
+  createdBy        String
+  createdAt        DateTime   @default(now())
+
+  org            Organization    @relation(fields: [orgId], references: [id])
+  hierarchyLevel HierarchyLevel? @relation(fields: [hierarchyLevelId], references: [id])
+  supersededBy   KnowledgeNode?  @relation("Supersession", fields: [supersededById], references: [id])
+  supersedes     KnowledgeNode[] @relation("Supersession")
+
+  sourceEdges Edge[]     @relation("SourceEdges")
+  targetEdges Edge[]     @relation("TargetEdges")
+  auditLogs   AuditLog[]
+}
+
+model Edge {
+  id        String   @id @default(cuid())
+  sourceId  String
+  targetId  String
+  edgeType  EdgeType
+  createdAt DateTime @default(now())
+
+  source KnowledgeNode @relation("SourceEdges", fields: [sourceId], references: [id])
+  target KnowledgeNode @relation("TargetEdges", fields: [targetId], references: [id])
+}
+
+model User {
+  id         String   @id
+  orgId      String
+  name       String
+  role       UserRole
+  department String
+
+  org         Organization @relation(fields: [orgId], references: [id])
+  pulseAlerts PulseAlert[]
+}
+
+model AuditLog {
+  id        String      @id @default(cuid())
+  nodeId    String?
+  action    AuditAction
+  oldValue  String?
+  newValue  String?
+  actorId   String
+  orgId     String
+  reason    String?
+  metadata  Json        @default("{}")
+  timestamp DateTime    @default(now())
+
+  node KnowledgeNode? @relation(fields: [nodeId], references: [id])
+  org  Organization   @relation(fields: [orgId], references: [id])
+}
+
+model PulseAlert {
+  id        String    @id @default(cuid())
+  orgId     String
+  userId    String
+  alertType AlertType
+  severity  Severity
+  title     String
+  body      String
+  link      String?
+  isRead    Boolean   @default(false)
+  metadata  Json      @default("{}")
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model HealthScoreCache {
+  id          String   @id @default(cuid())
+  orgId       String
+  department  String?
+  coverage    Float?
+  freshness   Float?
+  balance     Float?
+  consistency Float?
+  overall     Float?
+  isPending   Boolean  @default(false)
+  computedAt  DateTime @default(now())
+
+  org Organization @relation(fields: [orgId], references: [id])
+}

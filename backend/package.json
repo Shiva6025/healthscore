@@ -1,0 +1,39 @@
+{
+  "name": "brahmo-governance-backend",
+  "version": "1.0.0",
+  "description": "BRAHMO Governance Engine — Cascade Invalidation, Health Score, Pulse Alerts",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev --name init",
+    "db:seed": "node prisma/seed.js",
+    "db:reset": "prisma migrate reset --force && node prisma/seed.js",
+    "db:studio": "prisma studio",
+    "setup": "npm install && npx prisma generate && npx prisma migrate dev --name init && node prisma/seed.js",
+    "test": "jest --runInBand --forceExit"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.13.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.0",
+    "prisma": "^5.13.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ],
+    "verbose": true
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  }
+}

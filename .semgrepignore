@@ -1,0 +1,12 @@
+# Ignore auto-generated and vendored code from security scanning
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Prisma auto-generated client
+backend/node_modules/.prisma/
+backend/prisma/migrations/
+
+# Build output
+frontend/dist/
+backend/dist/
